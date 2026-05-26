@@ -1,0 +1,14 @@
+services:
+  video-store:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      VIDEO_API_KEY: "${VIDEO_API_KEY:?Set VIDEO_API_KEY before starting}"
+      VIDEO_RETENTION_DAYS: "30"
+      VIDEO_MAX_STORAGE_BYTES: "500GB"
+      VIDEO_MIN_FREE_BYTES: "20GB"
+      VIDEO_ALLOWED_ORIGINS: ""
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
